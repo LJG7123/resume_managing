@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>이력서 작성</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* important */
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .dynamic-section {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .add-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>이력서 작성</h1>
+
+    <form id="resumeForm" action="/resumes/new" method="post">
+        <!-- 기본 정보 -->
+        <h2>기본 정보</h2>
+        <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <!-- 학력 정보 -->
+        <h2>학력</h2>
+        <div id="education-list">
+            <!-- 학력 정보가 동적으로 추가될 영역 -->
+        </div>
+        <button type="button" class="add-btn" onclick="addEducation()">학력 추가</button>
+
+        <!-- 경력 정보 -->
+        <h2>경력</h2>
+        <div id="career-list">
+            <!-- 경력 정보가 동적으로 추가될 영역 -->
+        </div>
+        <button type="button" class="add-btn" onclick="addCareer()">경력 추가</button>
+
+        <button type="submit" class="submit-btn">이력서 저장</button>
+    </form>
+</div>
+
+<script>
+    let eduIndex = 0;
+    let careerIndex = 0;
+
+    function addEducation() {
+        const list = document.getElementById('education-list');
+        const entry = document.createElement('div');
+        entry.className = 'dynamic-section';
+        entry.innerHTML = `
+            <button type="button" class="remove-btn" onclick="removeSection(this)">삭제</button>
+            <div class="form-group">
+                <label>학교명</label>
+                <input type="text" name="educations[${eduIndex}].schoolName" required>
+            </div>
+            <div class="form-group">
+                <label>전공</label>
+                <input type="text" name="educations[${eduIndex}].major">
+            </div>
+            <div class="form-group">
+                <label>상태 (예: 졸업, 재학)</label>
+                <input type="text" name="educations[${eduIndex}].status">
+            </div>
+            <div class="form-group">
+                <label>입학일</label>
+                <input type="date" name="educations[${eduIndex}].startDate">
+            </div>
+            <div class="form-group">
+                <label>졸업일</label>
+                <input type="date" name="educations[${eduIndex}].endDate">
+            </div>
+        `;
+        list.appendChild(entry);
+        eduIndex++;
+    }
+
+    function addCareer() {
+        const list = document.getElementById('career-list');
+        const entry = document.createElement('div');
+        entry.className = 'dynamic-section';
+        entry.innerHTML = `
+            <button type="button" class="remove-btn" onclick="removeSection(this)">삭제</button>
+            <div class="form-group">
+                <label>회사명</label>
+                <input type="text" name="careers[${careerIndex}].companyName" required>
+            </div>
+            <div class="form-group">
+                <label>직책</label>
+                <input type="text" name="careers[${careerIndex}].position">
+            </div>
+            <div class="form-group">
+                <label>입사일</label>
+                <input type="date" name="careers[${careerIndex}].startDate">
+            </div>
+            <div class="form-group">
+                <label>퇴사일</label>
+                <input type="date" name="careers[${careerIndex}].endDate">
+            </div>
+            <div class="form-group">
+                <label>담당 업무</label>
+                <textarea name="careers[${careerIndex}].description"></textarea>
+            </div>
+        `;
+        list.appendChild(entry);
+        careerIndex++;
+    }
+
+    function removeSection(button) {
+        button.parentElement.remove();
+    }
+
+    // 페이지 로드 시 기본적으로 1개씩 추가
+    window.onload = function() {
+        addEducation();
+        addCareer();
+    };
+</script>
+
+</body>
+</html>
