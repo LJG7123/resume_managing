@@ -1,5 +1,6 @@
 package resume_managing.service;
 
+import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,10 @@ public class ResumeService {
         Resume resume = resumeDto.toEntity();
         Resume savedResume = resumeRepository.save(resume);
         return savedResume.getId();
+    }
+
+    public List<Resume> findAllResumes() {
+        return resumeRepository.findAll();
     }
 
     public Optional<Resume> findById(Long id) {
