@@ -1,162 +1,165 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>이력서 작성</title>
+    <!--/* id가 있으면 '이력서 수정', 없으면 '이력서 작성'으로 제목을 동적으로 변경 */-->
+    <title th:text="${resume.id == null} ? '이력서 작성' : '이력서 수정'">이력서</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-            background-color: #f4f4f4;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h1, h2 {
-            color: #333;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-        input[type="text"],
-        input[type="email"],
-        input[type="date"],
-        textarea {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box; /* important */
-        }
-        textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
         .dynamic-section {
+            position: relative;
             border: 1px solid #e0e0e0;
-            padding: 15px;
+            padding: 30px 20px 20px;
             border-radius: 5px;
             margin-bottom: 15px;
-            position: relative;
         }
         .remove-btn {
             position: absolute;
             top: 10px;
             right: 10px;
-            background: #ff4d4d;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .add-btn {
-            background: #4CAF50;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        .submit-btn {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-        .submit-btn:hover {
-            background: #0056b3;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>이력서 작성</h1>
+<div class="container mt-5 mb-5">
+    <!--/* 제목도 동적으로 변경 */-->
+    <h1 class="mb-4" th:text="${resume.id == null} ? '이력서 작성' : '이력서 수정'">이력서</h1>
 
-    <form id="resumeForm" action="/resumes/new" method="post">
+    <!--/*
+        - th:object로 폼 데이터를 resume 객체에 바인딩
+        - th:action으로 ID 존재 여부에 따라 요청 URL을 동적으로 결정
+    */-->
+    <form id="resumeForm"
+          th:object="${resume}"
+          th:action="${resume.id == null} ? @{/resumes/new} : @{/resumes/{id}(id=${resume.id})}"
+          method="post">
+
         <!-- 기본 정보 -->
         <h2>기본 정보</h2>
-        <div class="form-group">
-            <label for="name">제목</label>
-            <input type="text" id="title" name="title" required>
+        <div class="mb-3">
+            <label for="title" class="form-label">제목</label>
+            <input type="text" id="title" th:field="*{title}" class="form-control" required>
         </div>
-        <div class="form-group">
-            <label for="name">이름</label>
-            <input type="text" id="name" name="name" required>
+        <div class="mb-3">
+            <label for="name" class="form-label">이름</label>
+            <input type="text" id="name" th:field="*{name}" class="form-control" required>
         </div>
-        <div class="form-group">
-            <label for="email">이메일</label>
-            <input type="email" id="email" name="email" required>
+        <div class="mb-3">
+            <label for="email" class="form-label">이메일</label>
+            <input type="email" id="email" th:field="*{email}" class="form-control" required>
         </div>
 
         <!-- 학력 정보 -->
-        <h2>학력</h2>
+        <h2 class="mt-5">학력</h2>
         <div id="education-list">
-            <!-- 학력 정보가 동적으로 추가될 영역 -->
+            <!--/* 수정 시, 기존 학력 정보를 th:each로 반복 출력 */-->
+            <div th:each="edu, iterStat : *{educations}" class="dynamic-section">
+                <input type="hidden" th:field="*{educations[__${iterStat.index}__].id}" />
+                <button type="button" class="btn btn-sm btn-outline-danger remove-btn" onclick="removeSection(this)">삭제</button>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">학교명</label>
+                        <input type="text" th:field="*{educations[__${iterStat.index}__].schoolName}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">전공</label>
+                        <input type="text" th:field="*{educations[__${iterStat.index}__].major}" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">상태</label>
+                        <input type="text" th:field="*{educations[__${iterStat.index}__].status}" class="form-control" placeholder="예: 졸업, 재학">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">입학일</label>
+                        <input type="date" th:field="*{educations[__${iterStat.index}__].startDate}" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">졸업일</label>
+                        <input type="date" th:field="*{educations[__${iterStat.index}__].endDate}" class="form-control">
+                    </div>
+                </div>
+            </div>
         </div>
-        <button type="button" class="add-btn" onclick="addEducation()">학력 추가</button>
+        <button type="button" class="btn btn-outline-primary mt-2" onclick="addEducation()">+ 학력 추가</button>
 
         <!-- 경력 정보 -->
-        <h2>경력</h2>
+        <h2 class="mt-5">경력</h2>
         <div id="career-list">
-            <!-- 경력 정보가 동적으로 추가될 영역 -->
+            <!--/* 수정 시, 기존 경력 정보를 th:each로 반복 출력 */-->
+            <div th:each="career, iterStat : *{careers}" class="dynamic-section">
+                <input type="hidden" th:field="*{careers[__${iterStat.index}__].id}" />
+                <button type="button" class="btn btn-sm btn-outline-danger remove-btn" onclick="removeSection(this)">삭제</button>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">회사명</label>
+                        <input type="text" th:field="*{careers[__${iterStat.index}__].companyName}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">직책</label>
+                        <input type="text" th:field="*{careers[__${iterStat.index}__].position}" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">입사일</label>
+                        <input type="date" th:field="*{careers[__${iterStat.index}__].startDate}" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">퇴사일</label>
+                        <input type="date" th:field="*{careers[__${iterStat.index}__].endDate}" class="form-control">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">담당 업무</label>
+                        <textarea th:field="*{careers[__${iterStat.index}__].description}" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
         </div>
-        <button type="button" class="add-btn" onclick="addCareer()">경력 추가</button>
+        <button type="button" class="btn btn-outline-primary mt-2" onclick="addCareer()">+ 경력 추가</button>
 
-        <button type="submit" class="submit-btn">이력서 저장</button>
+        <hr class="my-4">
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <!--/* 버튼 텍스트도 동적으로 변경 */-->
+            <button type="submit" class="btn btn-primary btn-lg" th:text="${resume.id == null} ? '이력서 저장' : '수정 완료'">저장</button>
+            <a href="javascript:window.history.back()" class="btn btn-secondary btn-lg">취소</a>
+        </div>
     </form>
 </div>
 
-<script>
-    let eduIndex = 0;
-    let careerIndex = 0;
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    // Thymeleaf를 사용해 서버에서 렌더링된 리스트의 크기로 JS 인덱스를 초기화
+    let eduIndex = /*[[${#lists.size(resume.educations)}]]*/ 0;
+    let careerIndex = /*[[${#lists.size(resume.careers)}]]*/ 0;
 
     function addEducation() {
         const list = document.getElementById('education-list');
         const entry = document.createElement('div');
         entry.className = 'dynamic-section';
         entry.innerHTML = `
-            <button type="button" class="remove-btn" onclick="removeSection(this)">삭제</button>
-            <div class="form-group">
-                <label>학교명</label>
-                <input type="text" name="educations[${eduIndex}].schoolName" required>
-            </div>
-            <div class="form-group">
-                <label>전공</label>
-                <input type="text" name="educations[${eduIndex}].major">
-            </div>
-            <div class="form-group">
-                <label>상태 (예: 졸업, 재학)</label>
-                <input type="text" name="educations[${eduIndex}].status">
-            </div>
-            <div class="form-group">
-                <label>입학일</label>
-                <input type="date" name="educations[${eduIndex}].startDate">
-            </div>
-            <div class="form-group">
-                <label>졸업일</label>
-                <input type="date" name="educations[${eduIndex}].endDate">
+            <button type="button" class="btn btn-sm btn-outline-danger remove-btn" onclick="removeSection(this)">삭제</button>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">학교명</label>
+                    <input type="text" name="educations[${eduIndex}].schoolName" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">전공</label>
+                    <input type="text" name="educations[${eduIndex}].major" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">상태</label>
+                    <input type="text" name="educations[${eduIndex}].status" class="form-control" placeholder="예: 졸업, 재학">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">입학일</label>
+                    <input type="date" name="educations[${eduIndex}].startDate" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">졸업일</label>
+                    <input type="date" name="educations[${eduIndex}].endDate" class="form-control">
+                </div>
             </div>
         `;
         list.appendChild(entry);
@@ -168,26 +171,28 @@
         const entry = document.createElement('div');
         entry.className = 'dynamic-section';
         entry.innerHTML = `
-            <button type="button" class="remove-btn" onclick="removeSection(this)">삭제</button>
-            <div class="form-group">
-                <label>회사명</label>
-                <input type="text" name="careers[${careerIndex}].companyName" required>
-            </div>
-            <div class="form-group">
-                <label>직책</label>
-                <input type="text" name="careers[${careerIndex}].position">
-            </div>
-            <div class="form-group">
-                <label>입사일</label>
-                <input type="date" name="careers[${careerIndex}].startDate">
-            </div>
-            <div class="form-group">
-                <label>퇴사일</label>
-                <input type="date" name="careers[${careerIndex}].endDate">
-            </div>
-            <div class="form-group">
-                <label>담당 업무</label>
-                <textarea name="careers[${careerIndex}].description"></textarea>
+            <button type="button" class="btn btn-sm btn-outline-danger remove-btn" onclick="removeSection(this)">삭제</button>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">회사명</label>
+                    <input type="text" name="careers[${careerIndex}].companyName" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">직책</label>
+                    <input type="text" name="careers[${careerIndex}].position" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">입사일</label>
+                    <input type="date" name="careers[${careerIndex}].startDate" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">퇴사일</label>
+                    <input type="date" name="careers[${careerIndex}].endDate" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">담당 업무</label>
+                    <textarea name="careers[${careerIndex}].description" class="form-control" rows="3"></textarea>
+                </div>
             </div>
         `;
         list.appendChild(entry);
@@ -198,11 +203,16 @@
         button.parentElement.remove();
     }
 
-    // 페이지 로드 시 기본적으로 1개씩 추가
+    // 페이지 로드 시, 등록 화면일 경우에만 기본 항목 1개씩 추가
     window.onload = function() {
-        addEducation();
-        addCareer();
+        const isNew = /*[[${resume.id == null}]]*/ false;
+        if (isNew) {
+            if (eduIndex === 0) addEducation();
+            if (careerIndex === 0) addCareer();
+        }
     };
+
+    /*]]>*/
 </script>
 
 </body>
