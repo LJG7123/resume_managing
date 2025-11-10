@@ -27,7 +27,7 @@ public class Resume {
     @Column(nullable = false)
     private String name;
 
-    @Column(unique = true)
+    @Column(nullable = false)
     private String email;
 
     @CreatedDate
