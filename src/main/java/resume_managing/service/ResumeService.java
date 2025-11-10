@@ -26,6 +26,13 @@ public class ResumeService {
         return savedResume.getId();
     }
 
+    @Transactional
+    public void update(Long id, ResumeDto resumeDto) {
+        Resume resume = resumeRepository.findById(id).orElseThrow(IllegalArgumentException::new);
+        resume.update(resumeDto.toEntity());
+        resumeRepository.save(resume);
+    }
+
     public List<Resume> findAllResumes() {
         return resumeRepository.findAll();
     }

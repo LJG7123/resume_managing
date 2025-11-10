@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import resume_managing.domain.Resume;
 import resume_managing.dto.ResumeDto;
@@ -28,13 +29,27 @@ public class ResumeController {
     }
 
     @GetMapping("/resumes/new")
-    public String resume() {
+    public String resume(Model model) {
+        model.addAttribute("resume", Resume.empty());
+        return "resume-form";
+    }
+
+    @GetMapping("/resumes/{id}")
+    public String editResume(@PathVariable Long id, Model model) {
+        Resume resume = resumeService.findById(id).orElseThrow(IllegalArgumentException::new);
+        model.addAttribute("resume", resume);
         return "resume-form";
     }
 
     @PostMapping("/resumes/new")
     public String createResume(ResumeDto resumeDto) {
         resumeService.save(resumeDto);
-        return "redirect:/";
+        return "redirect:/resumes";
+    }
+
+    @PostMapping("/resumes/{id}")
+    public String updateResume(@PathVariable Long id, ResumeDto resumeDto) {
+        resumeService.update(id, resumeDto);
+        return "redirect:/resumes";
     }
 }
