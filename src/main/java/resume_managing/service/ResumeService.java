@@ -1,0 +1,31 @@
+package resume_managing.service;
+
+import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import resume_managing.domain.Resume;
+import resume_managing.dto.ResumeDto;
+import resume_managing.repository.ResumeRepository;
+
+@Service
+public class ResumeService {
+
+    private final ResumeRepository resumeRepository;
+
+    @Autowired
+    public ResumeService(ResumeRepository resumeRepository) {
+        this.resumeRepository = resumeRepository;
+    }
+
+    @Transactional
+    public Long save(ResumeDto resumeDto) {
+        Resume resume = resumeDto.toEntity();
+        Resume savedResume = resumeRepository.save(resume);
+        return savedResume.getId();
+    }
+
+    public Optional<Resume> findById(Long id) {
+        return resumeRepository.findById(id);
+    }
+}
