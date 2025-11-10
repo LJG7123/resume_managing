@@ -56,6 +56,10 @@ public class Resume {
         this.email = email;
     }
 
+    public static Resume empty() {
+        return new Resume("", "", "");
+    }
+
     // --- Getter ---
     public Long getId() {
         return id;
@@ -98,5 +102,17 @@ public class Resume {
     public void addCareer(Career career) {
         careers.add(career);
         career.setResume(this);
+    }
+
+    public void update(Resume resume) {
+        title = resume.getTitle();
+        name = resume.getName();
+        email = resume.getEmail();
+
+        educations.clear();
+        resume.getEducations().forEach(this::addEducation);
+
+        careers.clear();
+        resume.getCareers().forEach(this::addCareer);
     }
 }
