@@ -29,7 +29,7 @@ public class ResumeServiceTest {
     @Test
     public void testSaveResume() {
         ResumeDto resumeDto = createTestResumeDto();
-        Resume resume = new Resume("test", "test@email.com");
+        Resume resume = new Resume("test", "test", "test@email.com");
         given(resumeRepository.save(any(Resume.class))).willReturn(createMockResume(resume, 1L));
         given(resumeRepository.findById(1L)).willReturn(java.util.Optional.of(resume));
 

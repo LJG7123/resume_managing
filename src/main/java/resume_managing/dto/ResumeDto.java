@@ -6,12 +6,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ResumeDto {
+    private String title;
     private String name;
     private String email;
     private List<EducationDto> educations = new ArrayList<>();
     private List<CareerDto> careers = new ArrayList<>();
 
     // --- Getters and Setters ---
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     public String getName() {
         return name;
     }
@@ -46,7 +55,7 @@ public class ResumeDto {
 
     // --- DTO to Entity 변환 메서드 ---
     public Resume toEntity() {
-        Resume resume = new Resume(this.name, this.email);
+        Resume resume = new Resume(this.title, this.name, this.email);
 
         this.educations.stream()
                 .map(EducationDto::toEntity)

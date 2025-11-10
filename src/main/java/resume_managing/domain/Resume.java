@@ -25,6 +25,9 @@ public class Resume {
     private Long id;
 
     @Column(nullable = false)
+    private String title;
+
+    @Column(nullable = false)
     private String name;
 
     @Column(nullable = false)
@@ -47,7 +50,8 @@ public class Resume {
         // JPA를 위한 기본 생성자
     }
 
-    public Resume(String name, String email) {
+    public Resume(String title, String name, String email) {
+        this.title = title;
         this.name = name;
         this.email = email;
     }
@@ -55,6 +59,10 @@ public class Resume {
     // --- Getter ---
     public Long getId() {
         return id;
+    }
+
+    public String getTitle() {
+        return title;
     }
 
     public String getName() {
