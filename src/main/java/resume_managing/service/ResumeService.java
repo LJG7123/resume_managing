@@ -33,6 +33,11 @@ public class ResumeService {
         resumeRepository.save(resume);
     }
 
+    @Transactional
+    public void delete(Long id) {
+        resumeRepository.deleteById(id);
+    }
+
     public List<Resume> findAllResumes() {
         return resumeRepository.findAll();
     }
