@@ -4,9 +4,11 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import resume_managing.domain.Resume;
 import resume_managing.dto.ResumeDto;
 import resume_managing.service.ResumeService;
@@ -47,9 +49,15 @@ public class ResumeController {
         return "redirect:/resumes";
     }
 
-    @PostMapping("/resumes/{id}")
+    @PutMapping("/resumes/{id}")
     public String updateResume(@PathVariable Long id, ResumeDto resumeDto) {
         resumeService.update(id, resumeDto);
+        return "redirect:/resumes";
+    }
+
+    @DeleteMapping("/resumes/{id}")
+    public String deleteResume(@PathVariable Long id) {
+        resumeService.delete(id);
         return "redirect:/resumes";
     }
 }
