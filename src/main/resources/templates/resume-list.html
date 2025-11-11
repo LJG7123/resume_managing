@@ -21,19 +21,27 @@
             <th scope="col">제목</th>
             <th scope="col">작성자</th>
             <th scope="col">작성일</th>
+            <th scope="col" class="text-center">관리</th>
         </tr>
         </thead>
         <tbody>
         <!--/* 이력서 데이터가 없을 경우 */-->
         <tr th:if="${resumes.isEmpty()}">
-            <td colspan="4" class="text-center">등록된 이력서가 없습니다.</td>
+            <td colspan="5" class="text-center">등록된 이력서가 없습니다.</td>
         </tr>
         <!--/* 이력서 데이터가 있을 경우, 반복 출력 */-->
-        <tr th:each="resume : ${resumes}" th:onclick="|location.href='@{/resumes/{id}(id=${resume.id})}'|" style="cursor:pointer;">
-            <td th:text="${resume.id}">1</td>
-            <td th:text="${resume.title}">이력서 제목</td>
-            <td th:text="${resume.name}">홍길동</td>
-            <td th:text="${#temporals.format(resume.createdAt, 'yyyy-MM-dd')}">2023-01-01</td>
+        <tr th:each="resume : ${resumes}">
+            <!--/* 상세 페이지 이동을 위해 셀에 클릭 이벤트 적용 */-->
+            <td th:text="${resume.id}" th:onclick="|location.href='@{/resumes/{id}(id=${resume.id})}'|" style="cursor:pointer;">1</td>
+            <td th:text="${resume.title}" th:onclick="|location.href='@{/resumes/{id}(id=${resume.id})}'|" style="cursor:pointer;">이력서 제목</td>
+            <td th:text="${resume.name}" th:onclick="|location.href='@{/resumes/{id}(id=${resume.id})}'|" style="cursor:pointer;">홍길동</td>
+            <td th:text="${#temporals.format(resume.createdAt, 'yyyy-MM-dd')}" th:onclick="|location.href='@{/resumes/{id}(id=${resume.id})}'|" style="cursor:pointer;">2023-01-01</td>
+            <td class="text-center">
+                <!--/* 삭제는 form을 통해 DELETE 메소드로 요청 */-->
+                <form th:action="@{/resumes/{id}(id=${resume.id})}" th:method="delete" style="display: inline;" onsubmit="return confirm('정말로 이 이력서를 삭제하시겠습니까?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">삭제</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

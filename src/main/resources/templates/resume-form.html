@@ -33,7 +33,7 @@
     <form id="resumeForm"
           th:object="${resume}"
           th:action="${resume.id == null} ? @{/resumes/new} : @{/resumes/{id}(id=${resume.id})}"
-          method="post">
+          th:method="${resume.id == null} ? post : put">
 
         <!-- 기본 정보 -->
         <h2>기본 정보</h2>
