@@ -33,21 +33,32 @@
     <form id="resumeForm"
           th:object="${resume}"
           th:action="${resume.id == null} ? @{/resumes/new} : @{/resumes/{id}(id=${resume.id})}"
-          th:method="${resume.id == null} ? post : put">
+          th:method="${resume.id == null} ? post : put"
+          novalidate
+    >
 
         <!-- 기본 정보 -->
         <h2>기본 정보</h2>
         <div class="mb-3">
             <label for="title" class="form-label">제목</label>
-            <input type="text" id="title" th:field="*{title}" class="form-control" required>
+            <input type="text" id="title" th:field="*{title}" class="form-control" th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''">
+            <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="invalid-feedback">
+                제목 에러 메시지
+            </div>
         </div>
         <div class="mb-3">
             <label for="name" class="form-label">이름</label>
-            <input type="text" id="name" th:field="*{name}" class="form-control" required>
+            <input type="text" id="name" th:field="*{name}" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="invalid-feedback">
+                이름 에러 메시지
+            </div>
         </div>
         <div class="mb-3">
             <label for="email" class="form-label">이메일</label>
-            <input type="email" id="email" th:field="*{email}" class="form-control" required>
+            <input type="email" id="email" th:field="*{email}" class="form-control" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="invalid-feedback">
+                이메일 에러 메시지
+            </div>
         </div>
 
         <!-- 학력 정보 -->
@@ -60,15 +71,27 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">학교명</label>
-                        <input type="text" th:field="*{educations[__${iterStat.index}__].schoolName}" class="form-control" required>
+                        <input type="text" th:field="*{educations[__${iterStat.index}__].schoolName}" class="form-control"
+                               th:classappend="${#fields.hasErrors('educations[__${iterStat.index}__].schoolName')} ? 'is-invalid' : ''">
+                        <div th:if="${#fields.hasErrors('educations[__${iterStat.index}__].schoolName')}"
+                             th:errors="*{educations[__${iterStat.index}__].schoolName}" class="invalid-feedback">
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">전공</label>
-                        <input type="text" th:field="*{educations[__${iterStat.index}__].major}" class="form-control">
+                        <input type="text" th:field="*{educations[__${iterStat.index}__].major}" class="form-control"
+                               th:classappend="${#fields.hasErrors('educations[__${iterStat.index}__].major')} ? 'is-invalid' : ''">
+                        <div th:if="${#fields.hasErrors('educations[__${iterStat.index}__].major')}"
+                             th:errors="*{educations[__${iterStat.index}__].major}" class="invalid-feedback">
+                        </div>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">상태</label>
-                        <input type="text" th:field="*{educations[__${iterStat.index}__].status}" class="form-control" placeholder="예: 졸업, 재학">
+                        <input type="text" th:field="*{educations[__${iterStat.index}__].status}" class="form-control" placeholder="예: 졸업, 재학"
+                               th:classappend="${#fields.hasErrors('educations[__${iterStat.index}__].status')} ? 'is-invalid' : ''">
+                        <div th:if="${#fields.hasErrors('educations[__${iterStat.index}__].status')}"
+                             th:errors="*{educations[__${iterStat.index}__].status}" class="invalid-feedback">
+                        </div>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">입학일</label>
@@ -93,11 +116,19 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">회사명</label>
-                        <input type="text" th:field="*{careers[__${iterStat.index}__].companyName}" class="form-control" required>
+                        <input type="text" th:field="*{careers[__${iterStat.index}__].companyName}" class="form-control"
+                               th:classappend="${#fields.hasErrors('careers[__${iterStat.index}__].companyName')} ? 'is-invalid' : ''">
+                        <div th:if="${#fields.hasErrors('careers[__${iterStat.index}__].companyName')}"
+                             th:errors="*{careers[__${iterStat.index}__].companyName}" class="invalid-feedback">
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">직책</label>
-                        <input type="text" th:field="*{careers[__${iterStat.index}__].position}" class="form-control">
+                        <input type="text" th:field="*{careers[__${iterStat.index}__].position}" class="form-control"
+                               th:classappend="${#fields.hasErrors('careers[__${iterStat.index}__].position')} ? 'is-invalid' : ''">
+                        <div th:if="${#fields.hasErrors('careers[__${iterStat.index}__].position')}"
+                             th:errors="*{careers[__${iterStat.index}__].position}" class="invalid-feedback">
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">입사일</label>
@@ -142,7 +173,7 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label">학교명</label>
-                    <input type="text" name="educations[${eduIndex}].schoolName" class="form-control" required>
+                    <input type="text" name="educations[${eduIndex}].schoolName" class="form-control">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">전공</label>
@@ -175,7 +206,7 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label">회사명</label>
-                    <input type="text" name="careers[${careerIndex}].companyName" class="form-control" required>
+                    <input type="text" name="careers[${careerIndex}].companyName" class="form-control">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">직책</label>
