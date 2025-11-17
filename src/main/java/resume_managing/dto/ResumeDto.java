@@ -62,7 +62,7 @@ public class ResumeDto {
 
     // --- DTO to Entity 변환 메서드 ---
     public Resume toEntity() {
-        Resume resume = new Resume(this.title, this.name, this.email);
+        Resume resume = new Resume(this.id, this.title, this.name, this.email);
         this.educations.stream()
                 .map(EducationDto::toEntity)
                 .forEach(resume::addEducation);

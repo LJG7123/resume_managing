@@ -5,6 +5,7 @@ import resume_managing.domain.Education;
 import java.time.LocalDate;
 
 public class EducationDto {
+
     private Long id;
 
     @NotBlank(message = "학교명은 필수 항목입니다.")

@@ -5,6 +5,7 @@ import resume_managing.domain.Career;
 import java.time.LocalDate;
 
 public class CareerDto {
+
     private Long id;
 
     @NotBlank(message = "회사명은 필수 항목입니다.")

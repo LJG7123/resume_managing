@@ -80,4 +80,13 @@ public class Career {
     void setResume(Resume resume) {
         this.resume = resume;
     }
+
+    public void update(Career career) {
+        System.out.println(career.startDate);
+        this.companyName = career.companyName;
+        this.position = career.position;
+        this.startDate = career.startDate;
+        this.endDate = career.endDate;
+        this.description = career.description;
+    }
 }

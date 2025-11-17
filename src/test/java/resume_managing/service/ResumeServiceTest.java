@@ -45,7 +45,7 @@ public class ResumeServiceTest {
     @Test
     public void testUpdateResume() {
         Long id = 1L;
-        Resume resume = new Resume("title", "test", "test");
+        Resume resume = new Resume(null, "title", "test", "test");
         createMockResume(resume, id);
 
         ResumeDto updatedDto = createUpdatedResumeDto();

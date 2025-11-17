@@ -78,4 +78,12 @@ public class Education {
     void setResume(Resume resume) {
         this.resume = resume;
     }
+
+    public void update(Education education) {
+        this.schoolName = education.schoolName;
+        this.major = education.major;
+        this.status = education.status;
+        this.startDate = education.startDate;
+        this.endDate = education.endDate;
+    }
 }

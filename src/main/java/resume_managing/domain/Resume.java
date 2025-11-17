@@ -50,14 +50,15 @@ public class Resume {
         // JPA를 위한 기본 생성자
     }
 
-    public Resume(String title, String name, String email) {
+    public Resume(Long id, String title, String name, String email) {
+        this.id = id;
         this.title = title;
         this.name = name;
         this.email = email;
     }
 
     public static Resume empty() {
-        return new Resume("", "", "");
+        return new Resume(null, "", "", "");
     }
 
     // --- Getter ---
@@ -104,15 +105,45 @@ public class Resume {
         career.setResume(this);
     }
 
-    public void update(Resume resume) {
-        title = resume.getTitle();
-        name = resume.getName();
-        email = resume.getEmail();
+    public void updateInfo(String title, String name, String email) {
+        this.title = title;
+        this.name = name;
+        this.email = email;
+    }
 
-        educations.clear();
-        resume.getEducations().forEach(this::addEducation);
+    public void updateEducations(List<Education> educations) {
+        int index = 0;
 
-        careers.clear();
-        resume.getCareers().forEach(this::addCareer);
+        for (; index < Integer.min(educations.size(), this.educations.size()); index++) {
+            this.educations.get(index).update(educations.get(index));
+        }
+
+        if (educations.size() > this.educations.size()) {
+            for (; index < educations.size(); index++){
+                addEducation(educations.get(index));
+            }
+        } else {
+            for (; index < this.educations.size(); index++) {
+                this.educations.remove(index);
+            }
+        }
+    }
+
+    public void updateCareers(List<Career> careers) {
+        int index = 0;
+
+        for (; index < Integer.min(careers.size(), this.careers.size()); index++) {
+            this.careers.get(index).update(careers.get(index));
+        }
+
+        if (careers.size() > this.careers.size()) {
+            for (; index < careers.size(); index++){
+                addCareer(careers.get(index));
+            }
+        } else {
+            for (; index < this.careers.size(); index++) {
+                this.careers.remove(index);
+            }
+        }
     }
 }

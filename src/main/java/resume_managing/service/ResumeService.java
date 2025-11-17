@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import resume_managing.domain.Resume;
+import resume_managing.dto.CareerDto;
+import resume_managing.dto.EducationDto;
 import resume_managing.dto.ResumeDto;
 import resume_managing.repository.ResumeRepository;
 
@@ -29,8 +31,9 @@ public class ResumeService {
     @Transactional
     public void update(Long id, ResumeDto resumeDto) {
         Resume resume = resumeRepository.findById(id).orElseThrow(IllegalArgumentException::new);
-        resume.update(resumeDto.toEntity());
-        resumeRepository.save(resume);
+        resume.updateInfo(resumeDto.getTitle(), resumeDto.getName(), resumeDto.getEmail());
+        resume.updateEducations(resumeDto.getEducations().stream().map(EducationDto::toEntity).toList());
+        resume.updateCareers(resumeDto.getCareers().stream().map(CareerDto::toEntity).toList());
     }
 
     @Transactional
