@@ -82,7 +82,6 @@ public class Career {
     }
 
     public void update(Career career) {
-        System.out.println(career.startDate);
         this.companyName = career.companyName;
         this.position = career.position;
         this.startDate = career.startDate;
