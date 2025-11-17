@@ -1,6 +1,7 @@
 package resume_managing.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.format.annotation.DateTimeFormat;
 import resume_managing.domain.Education;
 import java.time.LocalDate;
 
@@ -17,7 +18,10 @@ public class EducationDto {
     @NotBlank(message = "상태는 필수 항목입니다.")
     private String status;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate startDate;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
 
     public EducationDto() {
