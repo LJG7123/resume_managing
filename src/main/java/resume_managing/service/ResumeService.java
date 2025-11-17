@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import resume_managing.domain.Resume;
-import resume_managing.dto.CareerDto;
-import resume_managing.dto.EducationDto;
-import resume_managing.dto.ResumeDto;
+import resume_managing.dto.CareerForm;
+import resume_managing.dto.EducationForm;
+import resume_managing.dto.ResumeForm;
 import resume_managing.repository.ResumeRepository;
 
 @Service
@@ -22,18 +22,18 @@ public class ResumeService {
     }
 
     @Transactional
-    public Long save(ResumeDto resumeDto) {
-        Resume resume = resumeDto.toEntity();
+    public Long save(ResumeForm resumeForm) {
+        Resume resume = resumeForm.toEntity();
         Resume savedResume = resumeRepository.save(resume);
         return savedResume.getId();
     }
 
     @Transactional
-    public void update(Long id, ResumeDto resumeDto) {
+    public void update(Long id, ResumeForm resumeForm) {
         Resume resume = resumeRepository.findById(id).orElseThrow(IllegalArgumentException::new);
-        resume.updateInfo(resumeDto.getTitle(), resumeDto.getName(), resumeDto.getEmail());
-        resume.updateEducations(resumeDto.getEducations().stream().map(EducationDto::toEntity).toList());
-        resume.updateCareers(resumeDto.getCareers().stream().map(CareerDto::toEntity).toList());
+        resume.updateInfo(resumeForm.getTitle(), resumeForm.getName(), resumeForm.getEmail());
+        resume.updateEducations(resumeForm.getEducations().stream().map(EducationForm::toEntity).toList());
+        resume.updateCareers(resumeForm.getCareers().stream().map(CareerForm::toEntity).toList());
     }
 
     @Transactional

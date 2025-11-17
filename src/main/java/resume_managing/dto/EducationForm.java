@@ -5,7 +5,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import resume_managing.domain.Education;
 import java.time.LocalDate;
 
-public class EducationDto {
+public class EducationForm {
 
     private Long id;
 
@@ -24,11 +24,11 @@ public class EducationDto {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
 
-    public EducationDto() {
+    public EducationForm() {
     }
 
     // Entity -> DTO 변환 생성자
-    public EducationDto(Education education) {
+    public EducationForm(Education education) {
         this.id = education.getId();
         this.schoolName = education.getSchoolName();
         this.major = education.getMajor();

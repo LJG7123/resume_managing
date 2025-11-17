@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class ResumeDto {
+public class ResumeForm {
 
     private Long id;
 
@@ -24,25 +24,25 @@ public class ResumeDto {
     private String email;
 
     @Valid
-    private List<EducationDto> educations = new ArrayList<>();
+    private List<EducationForm> educations = new ArrayList<>();
 
     @Valid
-    private List<CareerDto> careers = new ArrayList<>();
+    private List<CareerForm> careers = new ArrayList<>();
 
-    public ResumeDto() {
+    public ResumeForm() {
     }
 
     // Entity -> DTO 변환 생성자
-    public ResumeDto(Resume resume) {
+    public ResumeForm(Resume resume) {
         this.id = resume.getId();
         this.title = resume.getTitle();
         this.name = resume.getName();
         this.email = resume.getEmail();
         this.educations = resume.getEducations().stream()
-                .map(EducationDto::new)
+                .map(EducationForm::new)
                 .collect(Collectors.toList());
         this.careers = resume.getCareers().stream()
-                .map(CareerDto::new)
+                .map(CareerForm::new)
                 .collect(Collectors.toList());
     }
 
@@ -55,19 +55,19 @@ public class ResumeDto {
     public void setName(String name) { this.name = name; }
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
-    public List<EducationDto> getEducations() { return educations; }
-    public void setEducations(List<EducationDto> educations) { this.educations = educations; }
-    public List<CareerDto> getCareers() { return careers; }
-    public void setCareers(List<CareerDto> careers) { this.careers = careers; }
+    public List<EducationForm> getEducations() { return educations; }
+    public void setEducations(List<EducationForm> educations) { this.educations = educations; }
+    public List<CareerForm> getCareers() { return careers; }
+    public void setCareers(List<CareerForm> careers) { this.careers = careers; }
 
     // --- DTO to Entity 변환 메서드 ---
     public Resume toEntity() {
         Resume resume = new Resume(this.id, this.title, this.name, this.email);
         this.educations.stream()
-                .map(EducationDto::toEntity)
+                .map(EducationForm::toEntity)
                 .forEach(resume::addEducation);
         this.careers.stream()
-                .map(CareerDto::toEntity)
+                .map(CareerForm::toEntity)
                 .forEach(resume::addCareer);
         return resume;
     }

@@ -18,7 +18,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import resume_managing.domain.Resume;
-import resume_managing.dto.ResumeDto;
+import resume_managing.dto.ResumeForm;
 import resume_managing.repository.ResumeRepository;
 
 @SpringBootTest
@@ -104,7 +104,7 @@ public class ResumeControllerTest {
     @Test
     @DisplayName("이력서 수정을 요청하면, DB에 이력서가 수정되고 이력서 목록으로 리다이렉트된다.")
     void updateResumeTest() throws Exception {
-        ResumeDto createDto = createTestDto();
+        ResumeForm createDto = createTestDto();
         Resume saved = resumeRepository.save(createDto.toEntity());
         Long id = saved.getId();
         String updatedTitle = "updated";
@@ -124,7 +124,7 @@ public class ResumeControllerTest {
     @Test
     @DisplayName("이력서 삭제를 요청하면, DB에서 이력서가 삭제된다.")
     void deleteResumeTest() throws Exception {
-        ResumeDto createDto = createTestDto();
+        ResumeForm createDto = createTestDto();
         Resume saved = resumeRepository.save(createDto.toEntity());
         Long id = saved.getId();
         assertThat(resumeRepository.findById(id)).isPresent();
@@ -136,8 +136,8 @@ public class ResumeControllerTest {
         assertThat(resumeRepository.findById(id)).isNotPresent();
     }
 
-    ResumeDto createTestDto() {
-        ResumeDto dto = new ResumeDto();
+    ResumeForm createTestDto() {
+        ResumeForm dto = new ResumeForm();
         dto.setTitle("test");
         dto.setName("test name");
         dto.setEmail("test@email.com");

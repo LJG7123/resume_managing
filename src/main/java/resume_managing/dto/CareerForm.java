@@ -5,7 +5,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import resume_managing.domain.Career;
 import java.time.LocalDate;
 
-public class CareerDto {
+public class CareerForm {
 
     private Long id;
 
@@ -23,11 +23,11 @@ public class CareerDto {
 
     private String description;
 
-    public CareerDto() {
+    public CareerForm() {
     }
 
     // Entity -> DTO 변환 생성자
-    public CareerDto(Career career) {
+    public CareerForm(Career career) {
         this.id = career.getId();
         this.companyName = career.getCompanyName();
         this.position = career.getPosition();

@@ -14,9 +14,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import resume_managing.domain.Resume;
-import resume_managing.dto.CareerDto;
-import resume_managing.dto.EducationDto;
-import resume_managing.dto.ResumeDto;
+import resume_managing.dto.CareerForm;
+import resume_managing.dto.EducationForm;
+import resume_managing.dto.ResumeForm;
 import resume_managing.repository.ResumeRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -30,13 +30,13 @@ public class ResumeServiceTest {
 
     @Test
     public void testSaveResume() {
-        ResumeDto resumeDto = createTestResumeDto();
-        Resume resume = resumeDto.toEntity();
+        ResumeForm resumeForm = createTestResumeDto();
+        Resume resume = resumeForm.toEntity();
         Resume savedResume = createMockResume(resume, 1L);
 
         given(resumeRepository.save(any(Resume.class))).willReturn(savedResume);
 
-        Long id = resumeService.save(resumeDto);
+        Long id = resumeService.save(resumeForm);
 
         assertThat(id).isEqualTo(1L);
         verify(resumeRepository).save(any(Resume.class));
@@ -48,7 +48,7 @@ public class ResumeServiceTest {
         Resume resume = new Resume(null, "title", "test", "test");
         createMockResume(resume, id);
 
-        ResumeDto updatedDto = createUpdatedResumeDto();
+        ResumeForm updatedDto = createUpdatedResumeDto();
 
         given(resumeRepository.findById(id)).willReturn(Optional.of(resume));
 
@@ -58,52 +58,52 @@ public class ResumeServiceTest {
         verify(resumeRepository).findById(id);
     }
 
-    private ResumeDto createTestResumeDto() {
-        ResumeDto dto = new ResumeDto();
+    private ResumeForm createTestResumeDto() {
+        ResumeForm dto = new ResumeForm();
         dto.setTitle("test");
         dto.setName("test");
         dto.setEmail("test@email.com");
 
-        EducationDto educationDto = new EducationDto();
-        educationDto.setSchoolName("test school");
-        educationDto.setMajor("test major");
-        educationDto.setStatus("graduated");
-        educationDto.setStartDate(LocalDate.of(2017, 3, 1));
-        educationDto.setEndDate(LocalDate.of(2023, 2, 17));
-        dto.setEducations(List.of(educationDto));
+        EducationForm educationForm = new EducationForm();
+        educationForm.setSchoolName("test school");
+        educationForm.setMajor("test major");
+        educationForm.setStatus("graduated");
+        educationForm.setStartDate(LocalDate.of(2017, 3, 1));
+        educationForm.setEndDate(LocalDate.of(2023, 2, 17));
+        dto.setEducations(List.of(educationForm));
 
-        CareerDto careerDto = new CareerDto();
-        careerDto.setCompanyName("test company");
-        careerDto.setPosition("test position");
-        careerDto.setStartDate(LocalDate.now());
-        careerDto.setEndDate(LocalDate.now());
-        careerDto.setDescription("test description");
-        dto.setCareers(List.of(careerDto));
+        CareerForm careerForm = new CareerForm();
+        careerForm.setCompanyName("test company");
+        careerForm.setPosition("test position");
+        careerForm.setStartDate(LocalDate.now());
+        careerForm.setEndDate(LocalDate.now());
+        careerForm.setDescription("test description");
+        dto.setCareers(List.of(careerForm));
 
         return dto;
     }
 
-    private ResumeDto createUpdatedResumeDto() {
-        ResumeDto dto = new ResumeDto();
+    private ResumeForm createUpdatedResumeDto() {
+        ResumeForm dto = new ResumeForm();
         dto.setTitle("updated");
         dto.setName("test");
         dto.setEmail("test@email.com");
 
-        EducationDto educationDto = new EducationDto();
-        educationDto.setSchoolName("test school");
-        educationDto.setMajor("test major");
-        educationDto.setStatus("graduated");
-        educationDto.setStartDate(LocalDate.of(2017, 3, 1));
-        educationDto.setEndDate(LocalDate.of(2023, 2, 17));
-        dto.setEducations(List.of(educationDto));
+        EducationForm educationForm = new EducationForm();
+        educationForm.setSchoolName("test school");
+        educationForm.setMajor("test major");
+        educationForm.setStatus("graduated");
+        educationForm.setStartDate(LocalDate.of(2017, 3, 1));
+        educationForm.setEndDate(LocalDate.of(2023, 2, 17));
+        dto.setEducations(List.of(educationForm));
 
-        CareerDto careerDto = new CareerDto();
-        careerDto.setCompanyName("test company");
-        careerDto.setPosition("test position");
-        careerDto.setStartDate(LocalDate.now());
-        careerDto.setEndDate(LocalDate.now());
-        careerDto.setDescription("test description");
-        dto.setCareers(List.of(careerDto));
+        CareerForm careerForm = new CareerForm();
+        careerForm.setCompanyName("test company");
+        careerForm.setPosition("test position");
+        careerForm.setStartDate(LocalDate.now());
+        careerForm.setEndDate(LocalDate.now());
+        careerForm.setDescription("test description");
+        dto.setCareers(List.of(careerForm));
 
         return dto;
     }
